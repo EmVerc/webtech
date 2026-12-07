@@ -1,6 +1,6 @@
 # Labo 8 - reflecties
 
-Naam: (jouw naam)
+Naam: Emile Vercammen
 
 Wat ik in 8.1 noteerde over de hover- en focusfeedback op mijn eigen site: ...
 
@@ -20,12 +20,12 @@ Wat ik in 8.1 noteerde over de hover- en focusfeedback op mijn eigen site: ...
 
 - Waarom is de stip een animation en de kaart-lift van oefening 1 een transition?
 - Welke curve heeft de stip en welke de ring, en waarom is `linear` hier juist en bij de kaart niet?
-- Met de emulatie *prefers-reduced-motion* aan: wat staat er stil, en is er iets onleesbaar of onbereikbaar geworden?
+- Met de emulatie _prefers-reduced-motion_ aan: wat staat er stil, en is er iets onleesbaar of onbereikbaar geworden?
 
 ## 4. Rondje
 
 - De curve op `linear`: wat verandert er in de hoeken, en op welk stuk van de animatie werkt een curve dus?
-- Met de emulatie *prefers-reduced-motion* aan: waar staat het blok, en in welke kleur?
+- Met de emulatie _prefers-reduced-motion_ aan: waar staat het blok, en in welke kleur?
 
 ## 5. Estafette
 
@@ -40,6 +40,6 @@ Wat ik in 8.1 noteerde over de hover- en focusfeedback op mijn eigen site: ...
 
 Welke route koos je? Welke ene animatie heeft een aanleiding, en welke? Bij de AI-route: prompt en onbewerkte output staan in `site/review/`, en dit corrigeerde ik (met verwijzing naar de sectie of het foutnummer):
 
-1. 
-2. 
-3. 
+1.
+2.
+3.

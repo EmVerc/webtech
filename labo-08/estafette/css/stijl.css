@@ -2,13 +2,61 @@
 
 /* === tokens: colours, one duration, one curve and the time between two runners === */
 :root {
+  --color-wit: hsl(0 0% 100%);
+  --color-groen-1: hsl(165 34% 47%);
+  --color-groen-2: hsl(152 36% 57%);
+  --color-blauw-1: hsl(187 44% 62%);
+  --color-blauw-2: hsl(192 45% 77%);
 
+  --duur: 2s;
+  --curve: ease-in-out;
+  --wissel: 250ms;
 }
 
 /* === four lanes that fill the window === */
+.baan {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-wit);
+}
 
 /* === the runners: one animation, there and back; each one starts a little later (8.4) === */
+.loper {
+  width: 25svh;
+  height: 25svh;
+  animation: estafette var(--duur) var(--curve) infinite alternate;
+}
+.loper:nth-child(1) {
+  background-color: var(--color-groen-1);
+}
+.loper:nth-child(2) {
+  background-color: var(--color-groen-2);
+  animation-delay: var(--wissel);
+}
+.loper:nth-child(3) {
+  background-color: var(--color-blauw-1);
+  animation-delay: calc(var(--wissel) * 2);
+}
+.loper:nth-child(4) {
+  background-color: var(--color-blauw-2);
+  animation-delay: calc(var(--wissel) * 3);
+}
 
 /* === keyframes: only the way there === */
+@keyframes estafette {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

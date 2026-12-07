@@ -2,13 +2,58 @@
 
 /* === tokens: colours, one duration and one curve (8.1) === */
 :root {
+  --color-papier: hsl(47 20% 92%);
+  --color-geel: hsl(50 88% 61%);
+  --color-oranje: hsl(27 67% 48%);
+  --color-rood: hsl(8 72% 35%);
+  --color-bordeaux: hsl(2 80% 25%);
 
+  --duur: 8s;
+  --curve: ease-in-out;
 }
 
 /* === the stage fills the window === */
+.piste {
+  height: 100svh;
+  background-color: var(--color-papier);
+}
 
 /* === the box and its animation (8.4) === */
+.blok {
+  width: 50%;
+  height: 50%;
+  background-color: var(--color-geel);
+  animation: rondje var(--duur) var(--curve) infinite;
+}
 
 /* === keyframes: four stops, a place and a colour each === */
+@keyframes rondje {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    background-color: var(--color-geel);
+  }
+  25% {
+    transform: translate(100%, 0);
+    background-color: var(--color-oranje);
+  }
+  50% {
+    transform: translate(100%, 100%);
+    background-color: var(--color-rood);
+  }
+  75% {
+    transform: translate(0, 100%);
+    background-color: var(--color-bordeaux);
+  }
+}
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms m !important;
+  }
+}
