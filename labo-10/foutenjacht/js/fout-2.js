@@ -4,6 +4,6 @@
 const invoerA = "7"; // deze twee waarden kwamen uit een formulierveld
 const invoerB = "8";
 
-const som = invoerA + invoerB;
+const som = Number(invoerA) + Number(invoerB);
 
 console.log(`Samen: ${som}`);

@@ -3,4 +3,4 @@
 
 const gebruikersnaam = "Barbara";
 
-console.log(`Welkom, ${gebruikersNaam}`);
+console.log(`Welkom, ${gebruikersnaam}`);
