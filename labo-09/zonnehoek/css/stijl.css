@@ -55,8 +55,15 @@ body {
   border: 1px solid var(--color-lijn);
   border-radius: var(--radius);
   background-color: transparent;
+  align-items: center;
 }
 .menu-knop svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.menu-knop:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 /* === the menu: a popover under the bar on narrow screens (8.8, 8.9) === */
@@ -65,6 +72,10 @@ body {
 
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
+  .menu-knop:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
 }
 
 /* === from 48rem: no button, the navigation is a plain row (8.9) === */
