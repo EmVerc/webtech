@@ -2,12 +2,62 @@
 
 /* === tokens === */
 :root {
+  --color-oppervlak: hsl(45 40% 97%);
+  --color-inkt: hsl(150 25% 12%);
+  --color-gedempt: hsl(150 8% 40%);
+  --color-accent: hsl(150 45% 28%);
+  --color-lijn: hsl(45 20% 82%);
 
+  --font-body: "Atkinson Hyperlegible";
+  --radius: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
 }
 
 /* === base === */
+body {
+  background-color: var(--color-oppervlak);
+  color: var(--color-inkt);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
 
 /* === the bar and the menu button === */
+.balk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-m);
+  border-bottom: 1px solid var(--color-lijn);
+}
+.naam {
+  font-weight: 700;
+  font-size: var(--text-l);
+}
+.menu-knop {
+  display: flex;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-lijn);
+  border-radius: var(--radius);
+  background-color: transparent;
+}
+.menu-knop svg {
+}
 
 /* === the menu: a popover under the bar on narrow screens (8.8, 8.9) === */
 
@@ -15,12 +65,10 @@
 
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
-
 }
 
 /* === from 48rem: no button, the navigation is a plain row (8.9) === */
 @media (width >= 48rem) {
-
 }
 
 /* === footer === */

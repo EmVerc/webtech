@@ -2,26 +2,206 @@
 
 /* === tokens: colours, the font, sizes, one duration and one curve; accent-color for the checkbox (9.7) === */
 :root {
+  --color-pagina: hsl(230 20% 94%);
+  --color-paneel-1: hsl(230 35% 24%);
+  --color-paneel-2: hsl(230 35% 14%);
+  --color-inkt: hsl(230 30% 94%);
+  --color-gedempt: hsl(230 15% 72%);
+  --color-accent: hsl(225 90% 72%);
+  --color-accent-licht: hsl(225 90% 82%);
+  --color-veld: hsl(230 25% 30%);
+  --color-lijn: hsl(230 20% 48%);
+  --color-fout: hsl(15 95% 72%);
 
+  --font-body: "Atkinson Hyperlegible";
+
+  --hoek: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
 }
 
 /* === base: the phone. The panel fills the window (6.3), with a subtle gradient (8.7) === */
+body {
+  background-color: var(--color-pagina);
+  color: var(--color-inkt);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
 
 /* === one focus ring for everything that can take focus (9.7) === */
+:focus-visible {
+  background-color: var(--color-accent);
+  outline: 0.2rem solid var(--color-accent);
+  outline-offset: 0.2rem;
+}
+.paneel {
+  min-height: 100svh;
+  padding: var(--space-l);
+  background: linear-gradient(var(--color-paneel-1), var(--color-paneel-2));
+}
+.merk {
+  font-size: var(--text-l);
+  font-weight: 700;
+  margin-bottom: var(--space-l);
+}
 
 /* === the tabs === */
+.tabs {
+  display: flex;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+  padding-left: 0;
+  list-style: none;
+}
+.tabs a {
+  font-size: var(--text-s);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gedempt);
+  text-decoration: none;
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid transparent;
+}
+.tabs a[aria-current="page"] {
+  color: var(--color-inkt);
+  border-bottom-color: var(--color-accent);
+}
+.tabs a:focus-visible {
+  color: var(--color-inkt);
+}
 
 /* === the form: fields, labels, the checkbox === */
+form {
+  display: grid;
+  gap: var(--space-m);
+}
+.veld {
+  display: grid;
+  gap: var(--space-xs);
+}
+label {
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+input[type="email"],
+input[type="password"] {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-lijn);
+  border-radius: var(--hoek);
+  background-color: var(--color-veld);
+  color: var(--color-inkt);
+}
+.keuze input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.keuze {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+}
+.keuze label {
+  font-weight: 400;
+}
 
 /* === errors: hidden until the user has filled in the field wrongly (9.6) === */
+.fout {
+  display: none;
+  color: var(--color-fout);
+  font-size: var(--text-s);
+}
+input:user-invalid {
+  border-color: var(--color-fout);
+  border-width: 2px;
+}
+.veld:has(:user-invalid) > label {
+  color: var(--color-fout);
+}
+.veld:has(:user-invalid) > .fout {
+  display: block;
+}
 
 /* === the button: the transition on the base state (8.2) === */
+button {
+  background-color: var(--color-accent);
+  color: var(--color-paneel-2);
+  font-weight: 700;
+  padding: var(--space-s) var(--space-m);
+  border: 0;
+  border-radius: var(--hoek);
+  cursor: pointer;
+  transition: transform var(--duur) var(--curve);
+}
+button:focus-visible {
+  background-color: var(--color-accent-licht);
+}
+button:active {
+  transform: scale(0.98);
+}
+.vergeten {
+  margin-top: var(--space-l);
+  border-top: 1px solid var(--color-lijn);
+  padding-top: var(--space-m);
+  font-size: var(--text-s);
+  text-align: center;
+}
+.vergeten a {
+  color: var(--color-accent);
+}
+.vergeten :focus-within {
+  color: var(--color-accent-licht);
+}
 
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
-
+  .tabs a:hover {
+    color: var(--color-inkt);
+  }
+  button:hover {
+    background-color: var(--color-accent-licht);
+  }
+  .vergeten a:hover {
+    color: var(--color-accent-licht);
+  }
 }
 
 /* === from 50rem: a card in the middle of the page (6.4) === */
+@media (width >= 50rem) {
+  body {
+    min-height: 100svh;
+    align-content: center;
+    justify-items: center;
+  }
+  .paneel {
+    width: 24rem;
+    min-height: 0;
+    border-radius: var(--hoek);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+  }
+}
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
